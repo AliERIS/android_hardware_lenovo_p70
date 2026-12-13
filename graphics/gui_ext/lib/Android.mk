@@ -89,6 +89,7 @@ endif
 
 LOCAL_MODULE := libgui_ext
 LOCAL_CFLAGS += -Wno-error
+LOCAL_USE_CLANG_LLD := false
 
 LOCAL_MODULE_TAGS := optional
 
