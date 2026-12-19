@@ -10,6 +10,7 @@
 #include <cutils/properties.h>
 #include <math.h>
 
+#include <ui/DisplayConfig.h>
 #include <ui/DisplayInfo.h>
 #include <ui/GraphicBuffer.h>
 #include <gui/Surface.h>
@@ -176,12 +177,12 @@ status_t GuiExtPool::alloc(const sp<IBinder>& token, uint32_t gralloc_usage, uin
     }
 
     if (size == 0) {
-        DisplayInfo dinfo;
+        DisplayConfig dconfig;
         sp<IBinder> display = SurfaceComposerClient::getInternalDisplayToken();
-        SurfaceComposerClient::getDisplayInfo(display, &dinfo);
+        SurfaceComposerClient::getActiveDisplayConfig(display, &dconfig);
 
-        mDefaultDisplayWidth = dinfo.w;
-        mDefaultDisplayHeight = dinfo.h;
+        mDefaultDisplayWidth = dconfig.resolution.width;
+        mDefaultDisplayHeight = dconfig.resolution.height;
 
         sp<DispInfo> disp = new DispInfo;
         disp->type = 0;

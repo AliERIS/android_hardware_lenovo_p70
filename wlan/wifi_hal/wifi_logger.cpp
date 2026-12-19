@@ -447,12 +447,10 @@ wifi_error wifi_get_logger_supported_feature_set(wifi_interface_handle iface,
         unsigned int *support)
 {
     if (support) {
-	return wifi_get_supported_feature_set(iface, (feature_set*)support);
-/*	DebugCommand *cmd = new DebugCommand(iface, support, GET_FEATURE);
-        NULL_CHECK_RETURN(cmd, "memory allocation failure", WIFI_ERROR_OUT_OF_MEMORY);
-        wifi_error result = (wifi_error)cmd->start();
-        cmd->releaseRef();
-        return result;*/
+        feature_set set = 0;
+        wifi_error result = wifi_get_supported_feature_set(iface, &set);
+        *support = static_cast<unsigned int>(set);
+        return result;
     } else {
         ALOGE("Get support buffer NULL");
         return  WIFI_ERROR_INVALID_ARGS;
