@@ -580,13 +580,20 @@ static int get_prop()
 static void get_condition(SYNC_LOCK_T *lock)
 {
     int ret = 0;
+    struct timespec ts;
 
     ret = pthread_mutex_lock(&(lock->mutx));
     DBG("ret mutex lock = %d\n", ret);
 
+    clock_gettime(CLOCK_REALTIME, &ts);
+    ts.tv_sec += 5;
     while (!lock->condtion) {
-        ret = pthread_cond_wait(&(lock->con), &(lock->mutx));
+        ret = pthread_cond_timedwait(&(lock->con), &(lock->mutx), &ts);
         DBG("ret cond wait = %d\n" , ret);
+        if (ret == ETIMEDOUT) {
+            ERR("get_condition timed out after 5s\n");
+            break;
+        }
     }
 
     lock->condtion = 0;
@@ -4138,6 +4145,10 @@ mtk_gps_init(GpsCallbacks* callbacks)
     s->callbacks = callback_backup_mtk.base;
 
     gps_state_init(s);
+    if (s->fd < 0) {
+        ERR("gps_state_init failed to open %s, aborting init", GPS_CHANNEL_NAME);
+        return -1;
+    }
     get_condition(&lock_for_sync[M_INIT]);
     usleep(1000*1);
     s->init = 1;
@@ -4278,10 +4289,14 @@ mtk_gps_start()
     }
 
     DBG("mtk_gps_start enter while loop");
-    while (s->start_flag == 1) {
+    while (s->start_flag == 1 && count < 50) {
         usleep(100000);
         count++;
         DBG("mtk_gps_start:start_flag = %d delay=%d \n", s->start_flag, count*100);
+    }
+    if (s->start_flag == 1) {
+        ERR("mtk_gps_start: start_flag stuck at 1, resetting\n");
+        s->start_flag = 0;
     }
 
     if ((err = mtk_start())) {

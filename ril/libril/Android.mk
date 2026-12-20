@@ -69,6 +69,7 @@ LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/../include
 LOCAL_MODULE:= libril
 LOCAL_CLANG := true
 LOCAL_USE_CLANG_LLD := false
+LOCAL_LDFLAGS += -fuse-ld=gold
 LOCAL_SANITIZE := integer
 include $(BUILD_SHARED_LIBRARY)
 

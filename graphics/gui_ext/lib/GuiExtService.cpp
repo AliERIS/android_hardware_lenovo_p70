@@ -14,7 +14,6 @@
 #include <gui/ISurfaceComposer.h>
 #include <gui/SurfaceComposerClient.h>
 
-#include <ui/DisplayInfo.h>
 #include <IDumpTunnel.h>
 
 #include <cutils/memory.h>

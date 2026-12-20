@@ -10,8 +10,7 @@
 #include <cutils/properties.h>
 #include <math.h>
 
-#include <ui/DisplayConfig.h>
-#include <ui/DisplayInfo.h>
+#include <ui/DisplayMode.h>
 #include <ui/GraphicBuffer.h>
 #include <gui/Surface.h>
 #include <gui/IProducerListener.h>
@@ -177,12 +176,12 @@ status_t GuiExtPool::alloc(const sp<IBinder>& token, uint32_t gralloc_usage, uin
     }
 
     if (size == 0) {
-        DisplayConfig dconfig;
+        ui::DisplayMode dmode;
         sp<IBinder> display = SurfaceComposerClient::getInternalDisplayToken();
-        SurfaceComposerClient::getActiveDisplayConfig(display, &dconfig);
+        SurfaceComposerClient::getActiveDisplayMode(display, &dmode);
 
-        mDefaultDisplayWidth = dconfig.resolution.width;
-        mDefaultDisplayHeight = dconfig.resolution.height;
+        mDefaultDisplayWidth = dmode.resolution.width;
+        mDefaultDisplayHeight = dmode.resolution.height;
 
         sp<DispInfo> disp = new DispInfo;
         disp->type = 0;
@@ -554,7 +553,7 @@ ALOGD("***createBufferQueue: w=%d,h=%d,name=%s",w,h,name.string());
 
     // producer connect
     //static sp<BBinder> sLife = new BBinder();
-    static sp<IProducerListener> plistener = new DummyProducerListener();
+    static sp<IProducerListener> plistener = new StubProducerListener();
     IGraphicBufferProducer::QueueBufferOutput output;
     err = producer->connect(plistener, NATIVE_WINDOW_API_MEDIA, true, &output);
 
