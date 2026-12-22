@@ -18,7 +18,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_C_INCLUDES := \
 	$(LOCAL_PATH)/include \
-	system/bt/hci/include
+	packages/modules/Bluetooth/system/hci/include
 
 ifeq ($(TARGET_BUILD_VARIANT), eng)
 LOCAL_CFLAGS += -DBD_ADDR_AUTOGEN
@@ -30,8 +30,6 @@ LOCAL_MODULE := libbluetooth_mtk
 LOCAL_PROPRIETARY_MODULE := true
 LOCAL_MODULE_OWNER := mtk
 LOCAL_PRELINK_MODULE := false
-LOCAL_USE_CLANG_LLD := false
-LOCAL_LDFLAGS += -fuse-ld=gold
 
 include $(BUILD_SHARED_LIBRARY)
 
@@ -49,7 +47,7 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_C_INCLUDES := \
 	$(LOCAL_PATH)/include \
-	system/bt/hci/include
+	packages/modules/Bluetooth/system/hci/include
 
 LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE := libbt-vendor
@@ -57,8 +55,6 @@ LOCAL_CFLAGS += -Wno-error
 LOCAL_PROPRIETARY_MODULE := true
 LOCAL_MODULE_OWNER := mtk
 LOCAL_PRELINK_MODULE := false
-LOCAL_USE_CLANG_LLD := false
-LOCAL_LDFLAGS += -fuse-ld=gold
 
 include $(BUILD_SHARED_LIBRARY)
 endif
