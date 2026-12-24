@@ -16,6 +16,9 @@ LOCAL_SHARED_LIBRARIES := \
 	libcutils \
 	libnvram
 
+LOCAL_HEADER_LIBRARIES := \
+	libutils_headers
+
 LOCAL_C_INCLUDES := \
 	$(LOCAL_PATH)/include \
 	packages/modules/Bluetooth/system/hci/include
@@ -44,6 +47,9 @@ LOCAL_SRC_FILES := \
 LOCAL_SHARED_LIBRARIES := \
 	liblog \
 	libbluetooth_mtk
+
+LOCAL_HEADER_LIBRARIES := \
+	libutils_headers
 
 LOCAL_C_INCLUDES := \
 	$(LOCAL_PATH)/include \

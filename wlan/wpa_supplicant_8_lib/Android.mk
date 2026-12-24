@@ -60,6 +60,7 @@ endif
 ########################
 include $(CLEAR_VARS)
 LOCAL_MODULE := lib_driver_cmd_mt66xx
+LOCAL_PROPRIETARY_MODULE := true
 LOCAL_SHARED_LIBRARIES := libc libcutils
 LOCAL_CFLAGS := $(L_CFLAGS) -Wno-error
 LOCAL_SRC_FILES := $(WPA_SRC_FILE)

@@ -177,7 +177,7 @@ status_t GuiExtPool::alloc(const sp<IBinder>& token, uint32_t gralloc_usage, uin
 
     if (size == 0) {
         ui::DisplayMode dmode;
-        sp<IBinder> display = SurfaceComposerClient::getInternalDisplayToken();
+        sp<IBinder> display = SurfaceComposerClient::getBuiltInDisplay(0);
         SurfaceComposerClient::getActiveDisplayMode(display, &dmode);
 
         mDefaultDisplayWidth = dmode.resolution.width;
@@ -536,7 +536,7 @@ void GuiExtPoolItem::createBufferQueue(uint32_t w, uint32_t h, uint32_t num, Str
     sp<IGraphicBufferProducer> producer;
     sp<IGraphicBufferConsumer> consumer;
     BufferQueue::createBufferQueue(&producer, &consumer);
-ALOGD("***createBufferQueue: w=%d,h=%d,name=%s",w,h,name.string());
+ALOGD("***createBufferQueue: w=%d,h=%d,name=%s",w,h,name.c_str());
     consumer->setDefaultBufferSize(w, h);
     consumer->setConsumerName(name);
 	producer->setMaxDequeuedBufferCount(num);//setBufferCount(num);

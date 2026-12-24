@@ -88,7 +88,7 @@ public:     ////                    Attributes.
     virtual void                    setTimestamp(int64_t const timestamp)   { mi8Timestamp = timestamp; }
     //
 public:     ////                    Attributes.
-    virtual const char*             getBufName() const                      { return mpImgInfo->ms8ImgName.string(); }
+    virtual const char*             getBufName() const                      { return mpImgInfo->ms8ImgName.c_str(); }
     virtual size_t                  getBufSize() const                      { return mBufSize; }
     //
     virtual void*                   getVirAddr() const                      { return mpBufBase; }

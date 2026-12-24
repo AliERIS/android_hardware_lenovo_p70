@@ -156,7 +156,7 @@ status_t GuiExtService::dump(int fd, const Vector<String16>& /*args*/)
             for (uint32_t i = 0; i < zombieTunnels.size(); ++i) {
                 const String8& key = zombieTunnels.keyAt(i);
                 const sp<IDumpTunnel>& tunnel = zombieTunnels.valueAt(i);
-                result.appendFormat("+ %s\n", key.string());
+                result.appendFormat("+ %s\n", key.c_str());
                 tunnel->kickDump(result, "    ");
             }
         }
@@ -171,7 +171,7 @@ status_t GuiExtService::dump(int fd, const Vector<String16>& /*args*/)
             for (uint32_t i = 0; i < bufferQueueTunnels.size(); ++i) {
                 const String8& key = bufferQueueTunnels.keyAt(i);
                 const sp<IDumpTunnel>& tunnel = bufferQueueTunnels.valueAt(i);
-                result.appendFormat("+ %s\n", key.string());
+                result.appendFormat("+ %s\n", key.c_str());
                 tunnel->kickDump(result, "    ");
             }
         }
@@ -186,7 +186,7 @@ status_t GuiExtService::dump(int fd, const Vector<String16>& /*args*/)
             for (uint32_t i = 0; i < refBaseTunnels.size(); i++) {
                 const String8& key = refBaseTunnels.keyAt(i);
                 const sp<IDumpTunnel>& tunnel = refBaseTunnels.valueAt(i);
-                result.appendFormat("+ %s\n", key.string());
+                result.appendFormat("+ %s\n", key.c_str());
                 tunnel->kickDump(result, "    ");
             }
         }
@@ -201,13 +201,13 @@ status_t GuiExtService::dump(int fd, const Vector<String16>& /*args*/)
             for (uint32_t i = 0; i < otherTunnels.size(); i++) {
                 const String8& key = otherTunnels.keyAt(i);
                 const sp<IDumpTunnel>& tunnel = otherTunnels.valueAt(i);
-                result.appendFormat("+ %s\n", key.string());
+                result.appendFormat("+ %s\n", key.c_str());
                 tunnel->kickDump(result, "    ");
             }
         }
         result.append("--------------------------------------------------\n");
     }
-    write(fd, result.string(), result.size());
+    write(fd, result.c_str(), result.size());
     return NO_ERROR;
 }
 
@@ -237,7 +237,7 @@ status_t GuiExtService::regDump(const sp<IDumpTunnel>& tunnel, const String8& ke
 
         virtual void binderDied(const wp<IBinder>& /*who*/)
         {
-            GUIEXT_LOGD("binder of dump tunnel(%s) died", mKey.string());
+            GUIEXT_LOGD("binder of dump tunnel(%s) died", mKey.c_str());
 
             sp<GuiExtService> service = mService.promote();
             if (service != NULL)

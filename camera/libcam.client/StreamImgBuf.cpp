@@ -95,7 +95,7 @@ ImgInfo(
 {
     ALOGD(
         "[%s](%s@%dx%d@%d-bit)",
-        ms8ImgName.string(), ms8ImgFormat.string(),
+        ms8ImgName.c_str(), ms8ImgFormat.c_str(),
         mu4ImgWidth, mu4ImgHeight, mu4BitsPerPixel
     );
 }
@@ -207,7 +207,7 @@ dump() const
 {
     MY_LOGD(
         "[%s](%s@%dx%d@%d-bit@%d), ion:%d, pBuf/pBufHndl=%p/%p/%p, Stride:%d, Timestamp:%lld",
-        getBufName(), getImgFormat().string(), getImgWidth(), getImgHeight(),
+        getBufName(), getImgFormat().c_str(), getImgWidth(), getImgHeight(),
         getBitsPerPixel(), getBufSize(),
         mfdIon,
         mpBufBase, mpBufHndl, *mpBufHndl, mi4Stride, mi8Timestamp
