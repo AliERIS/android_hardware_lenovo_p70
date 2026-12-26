@@ -16,6 +16,7 @@ cc_library_static {
         "libcutils_headers",
         "libhardware_legacy_headers",
         "libutils_headers",
+        "wifi_legacy_headers",
     ],
     shared_libs: [
         "liblog",
@@ -24,7 +25,7 @@ cc_library_static {
     include_dirs: [
         "external/libnl/include",
         "external/wpa_supplicant_8/src/drivers",
-        "hardware/libhardware_legacy/include/hardware_legacy",
+        "hardware/interfaces/wifi/legacy_headers/include/hardware_legacy",
     ],
     srcs: [
         "wifi_hal.cpp",
