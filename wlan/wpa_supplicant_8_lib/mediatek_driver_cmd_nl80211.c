@@ -218,6 +218,8 @@ int wpa_driver_nl80211_driver_cmd(void *priv, char *cmd, char *buf,
         ret = 0; /* mt5921 linux driver not implement yet */
     } else if (os_strncasecmp(cmd, "btcoexmode", 10) == 0) {
         ret = 0; /* mt5921 linux driver not implement yet */
+    } else if (os_strncasecmp(cmd, "SETSUSPENDMODE", 14) == 0) {
+        ret = 0; /* conn_soc handles suspend via kernel early_suspend */
     } else {
         handled = 0;
         wpa_printf(MSG_INFO, "Unsupported command");
