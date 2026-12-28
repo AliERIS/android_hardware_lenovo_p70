@@ -36,6 +36,7 @@ ril_shared_libs := \
     libhwbinder
 
 ril_inc := external/nanopb-c \
+    device/lenovo/p70/include \
     $(LOCAL_PATH)/../include
 
 ril_cflags := -Wno-unused-parameter -Wno-error -DANDROID_SIM_COUNT_2 -DANDROID_MULTI_SIM
