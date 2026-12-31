@@ -57,14 +57,18 @@ static int wpa_driver_mediatek_set_country(void *priv, const char *alpha2_arg)
 #ifdef MTK_TC1_FEATURE
     // convert 'p2p0' -> 'wlan0' :
     // when iface name is p2p0, COUNTRY driver command doesn't support in MTK solution.
-    if (os_strncmp(drv->first_bss->ifname, "p2p0", os_strlen("p2p0")) == 0) {
+    if (os_strncmp(bss->ifname, "p2p0", os_strlen("p2p0")) == 0) {
         wpa_printf(MSG_DEBUG, "Change interface name : p2p0->wlan0");
         os_strlcpy(iwr.ifr_name, replace_ifname, IFNAMSIZ );
     } else {
-        os_strlcpy(iwr.ifr_name, drv->first_bss->ifname, IFNAMSIZ);
+        os_strlcpy(iwr.ifr_name, bss->ifname, IFNAMSIZ);
     }
 #else
-    os_strlcpy(iwr.ifr_name, drv->first_bss->ifname, IFNAMSIZ);
+    if (os_strncmp(bss->ifname, "p2p0", 4) == 0) {
+        os_strlcpy(iwr.ifr_name, "wlan0", IFNAMSIZ);
+    } else {
+        os_strlcpy(iwr.ifr_name, bss->ifname, IFNAMSIZ);
+    }
 #endif
     sprintf(buf, "COUNTRY %s", alpha2_arg);
     iwr.u.data.pointer = buf;
@@ -110,8 +114,8 @@ int wpa_driver_nl80211_driver_cmd(void *priv, char *cmd, char *buf,
     struct i802_bss *bss = priv;
     struct wpa_driver_nl80211_data *drv = bss->drv;
     struct ifreq ifr;
-    struct wpa_supplicant *wpa_s;
-    struct hostapd_data *hapd;
+    struct wpa_supplicant *wpa_s = NULL;
+    struct hostapd_data *hapd = NULL;
     int handled = 0;
     int cmd_len = 0;
     union wpa_event_data event;
@@ -165,14 +169,14 @@ int wpa_driver_nl80211_driver_cmd(void *priv, char *cmd, char *buf,
         }
     } else if (os_strcasecmp(cmd, "start") == 0) {
         if (ret = linux_set_iface_flags(drv->global->ioctl_sock,
-            drv->first_bss->ifname, 1)) {
+            bss->ifname, 1)) {
             wpa_printf(MSG_INFO, "nl80211: Could not set interface UP, ret=%d \n", ret);
         } else {
             wpa_msg(drv->ctx, MSG_INFO, "CTRL-EVENT-DRIVER-STATE STARTED");
         }
     } else if (os_strcasecmp(cmd, "stop") == 0) {
-        if (drv->associated) {
-            ret = wpa_drv_deauthenticate(wpa_s, drv->bssid, WLAN_REASON_DEAUTH_LEAVING);
+        if (wpa_s != NULL && wpa_s->wpa_state >= WPA_ASSOCIATED) {
+            ret = wpa_drv_deauthenticate(wpa_s, wpa_s->bssid, WLAN_REASON_DEAUTH_LEAVING);
             if (ret != 0)
                 wpa_printf(MSG_DEBUG, "DRIVER-STOP error, ret=%d", ret);
         } else {
@@ -180,7 +184,7 @@ int wpa_driver_nl80211_driver_cmd(void *priv, char *cmd, char *buf,
         }
 
         if (ret = linux_set_iface_flags(drv->global->ioctl_sock,
-            drv->first_bss->ifname, 0)) {
+            bss->ifname, 0)) {
             wpa_printf(MSG_INFO, "nl80211: Could not set interface Down, ret=%d \n", ret);
         } else {
             wpa_msg(drv->ctx, MSG_INFO, "CTRL-EVENT-DRIVER-STATE STOPPED");
